@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://i3p5jsddmw4t"]
+
+[ext_resource type="Script" uid="uid://c6xgx2ji27b23" path="res://scripts/rock.gd" id="1_ik6fu"]
+[ext_resource type="Texture2D" uid="uid://dvm02h53htnlv" path="res://assets/Traps/Rock Head/Blink (42x42).png" id="1_mek2u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_872ht"]
+atlas = ExtResource("1_mek2u")
+region = Rect2(0, 0, 42, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2d0s"]
+atlas = ExtResource("1_mek2u")
+region = Rect2(42, 0, 42, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqvgd"]
+atlas = ExtResource("1_mek2u")
+region = Rect2(84, 0, 42, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmkyt"]
+atlas = ExtResource("1_mek2u")
+region = Rect2(126, 0, 42, 42)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uciwm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_872ht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2d0s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqvgd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rmkyt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x76s0"]
+size = Vector2(22, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_muwjc"]
+size = Vector2(23, 7)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mek2u"]
+bg_color = Color(0.98039216, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_mek2u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ik6fu"]
+resource_name = "die"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.2831855]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1e-05, 1e-05)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_872ht"]
+_data = {
+&"RESET": SubResource("Animation_mek2u"),
+&"die": SubResource("Animation_ik6fu")
+}
+
+[node name="Rock" type="Node2D" unique_id=1928520842]
+script = ExtResource("1_ik6fu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2132327819]
+position = Vector2(-1.9669533e-06, -1.9669533e-06)
+scale = Vector2(0.7619047, 0.7619047)
+sprite_frames = SubResource("SpriteFrames_uciwm")
+autoplay = "default"
+frame_progress = 0.5838311
+flip_h = true
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=1735695502]
+target_position = Vector2(15, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1771049786]
+target_position = Vector2(-15, 0)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=188957407]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1002477694]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_x76s0")
+
+[node name="HeadHitbox" type="Area2D" parent="." unique_id=1806269240]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HeadHitbox" unique_id=472956604]
+position = Vector2(0, -8.5)
+shape = SubResource("RectangleShape2D_muwjc")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1725661540]
+offset_left = -16.0
+offset_top = -24.0
+offset_right = 16.0
+offset_bottom = -19.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_mek2u")
+max_value = 2.0
+value = 2.0
+show_percentage = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1244633483]
+libraries/ = SubResource("AnimationLibrary_872ht")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_entered" from="HeadHitbox" to="." method="_on_head_hitbox_body_entered"]

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cbxb72wped7tn"]
+
+[ext_resource type="Script" uid="uid://m7kstv7rop77" path="res://scripts/path_platform.gd" id="1_b2nm7"]
+[ext_resource type="PackedScene" uid="uid://ca80xnq3fhxhd" path="res://scenes/platform.tscn" id="1_rqdrf"]
+
+[sub_resource type="Curve2D" id="Curve2D_b2nm7"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 129, 66, 0, 0, 0, 0, 242, -3)
+}
+point_count = 3
+
+[node name="Path2D" type="Path2D" unique_id=1855408263]
+curve = SubResource("Curve2D_b2nm7")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=2024726779]
+position = Vector2(-1, 0)
+rotates = false
+loop = false
+script = ExtResource("1_b2nm7")
+
+[node name="Platform" parent="PathFollow2D" unique_id=554253950 instance=ExtResource("1_rqdrf")]
+sync_to_physics = false

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bg85i2fv7nsri"]
+
+[ext_resource type="Texture2D" uid="uid://cuj5nirmvneoa" path="res://assets/Items/Checkpoints/End/End (Idle).png" id="1_jbojv"]
+[ext_resource type="Script" uid="uid://dgy3kanhs05mj" path="res://scripts/goal.gd" id="1_sx1j4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uciwm"]
+size = Vector2(32, 32)
+
+[node name="Goal" type="Area2D" unique_id=810063538]
+collision_mask = 2
+script = ExtResource("1_sx1j4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1291435924]
+texture = ExtResource("1_jbojv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=628881579]
+shape = SubResource("RectangleShape2D_uciwm")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
