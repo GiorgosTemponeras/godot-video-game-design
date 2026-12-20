@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dfu5frjsw7pf"]
+
+[ext_resource type="Script" uid="uid://c83r81boqvix5" path="res://scripts/windzone.gd" id="1_gstxk"]
+[ext_resource type="Texture2D" uid="uid://lo13y721vvm1" path="res://assets/Traps/Fan/On (24x8).png" id="2_ilvru"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fe0h"]
+atlas = ExtResource("2_ilvru")
+region = Rect2(0, 0, 24, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3l3a2"]
+atlas = ExtResource("2_ilvru")
+region = Rect2(24, 0, 24, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16p7a"]
+atlas = ExtResource("2_ilvru")
+region = Rect2(48, 0, 24, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkmpn"]
+atlas = ExtResource("2_ilvru")
+region = Rect2(72, 0, 24, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uciwm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0fe0h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3l3a2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_16p7a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gkmpn")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uciwm"]
+size = Vector2(24, 120)
+
+[node name="Windzone" type="Area2D" unique_id=463936592]
+collision_mask = 2
+script = ExtResource("1_gstxk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2135529307]
+sprite_frames = SubResource("SpriteFrames_uciwm")
+autoplay = "default"
+frame_progress = 0.57337624
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1621222990]
+position = Vector2(0, -60)
+shape = SubResource("RectangleShape2D_uciwm")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

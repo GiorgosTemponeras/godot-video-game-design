@@ -1,0 +1,261 @@
+[gd_scene format=3 uid="uid://dp285j3suw6op"]
+
+[ext_resource type="Script" uid="uid://bvr6nbggw28o2" path="res://scripts/pause_menu.gd" id="1_n87rw"]
+[ext_resource type="AudioStream" uid="uid://d3by2m60mx2r1" path="res://assets/sounds/chisper-ui-pop-up-open-634801.mp3" id="2_kukqi"]
+[ext_resource type="AudioStream" uid="uid://on5wnyfq40la" path="res://assets/sounds/universfield-bubble-pop-04-323580.mp3" id="3_5d2l8"]
+
+[sub_resource type="Animation" id="Animation_uahpa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainPausePanel:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.7, 0.7)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainPausePanel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_n87rw"]
+resource_name = "close_menu"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainPausePanel:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.7, 0.7)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainPausePanel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_myx47"]
+resource_name = "open_menu"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainPausePanel:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.7, 0.7), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainPausePanel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kukqi"]
+_data = {
+&"RESET": SubResource("Animation_uahpa"),
+&"close_menu": SubResource("Animation_n87rw"),
+&"open_menu": SubResource("Animation_myx47")
+}
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=939290767]
+process_mode = 3
+script = ExtResource("1_n87rw")
+open_sound = ExtResource("2_kukqi")
+close_sound = ExtResource("3_5d2l8")
+
+[node name="MenuSfx" type="AudioStreamPlayer" parent="." unique_id=92464295]
+bus = &"SFX"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=398225136]
+libraries/ = SubResource("AnimationLibrary_kukqi")
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=370256425]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54901963)
+
+[node name="MainPausePanel" type="PanelContainer" parent="." unique_id=530040320]
+visible = false
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -154.5
+offset_top = -165.5
+offset_right = 154.5
+offset_bottom = 165.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+pivot_offset = Vector2(120, 160)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPausePanel" unique_id=912338639]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainPausePanel/VBoxContainer" unique_id=193063882]
+layout_mode = 2
+text = "PAUSED"
+
+[node name="MetricsLabel" type="Label" parent="MainPausePanel/VBoxContainer" unique_id=685651135]
+layout_mode = 2
+text = "Enemies: 0 | Apples: 0/9
+"
+
+[node name="MusicBox" type="HBoxContainer" parent="MainPausePanel/VBoxContainer" unique_id=630006509]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainPausePanel/VBoxContainer/MusicBox" unique_id=1189192315]
+layout_mode = 2
+text = "Music
+"
+
+[node name="MusicSlider" type="HSlider" parent="MainPausePanel/VBoxContainer/MusicBox" unique_id=1628873304]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SfxBox" type="HBoxContainer" parent="MainPausePanel/VBoxContainer" unique_id=1896702863]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainPausePanel/VBoxContainer/SfxBox" unique_id=842475180]
+layout_mode = 2
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="MainPausePanel/VBoxContainer/SfxBox" unique_id=73977441]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Difficulty" type="HBoxContainer" parent="MainPausePanel/VBoxContainer" unique_id=507381785]
+layout_mode = 2
+
+[node name="EasyBtn" type="Button" parent="MainPausePanel/VBoxContainer/Difficulty" unique_id=916824581]
+layout_mode = 2
+text = "Eazy
+"
+
+[node name="NormalBtn" type="Button" parent="MainPausePanel/VBoxContainer/Difficulty" unique_id=211496752]
+layout_mode = 2
+text = "Normal"
+
+[node name="HardBtn" type="Button" parent="MainPausePanel/VBoxContainer/Difficulty" unique_id=64341102]
+layout_mode = 2
+text = "Hard"
+
+[node name="Cheats" type="HBoxContainer" parent="MainPausePanel/VBoxContainer" unique_id=856811222]
+layout_mode = 2
+
+[node name="InfHealthBtn" type="CheckButton" parent="MainPausePanel/VBoxContainer/Cheats" unique_id=19410345]
+layout_mode = 2
+text = "InfHealth"
+
+[node name="InfJumpBtn" type="CheckButton" parent="MainPausePanel/VBoxContainer/Cheats" unique_id=422468562]
+layout_mode = 2
+text = "InfJump"
+
+[node name="FlyBtn" type="CheckButton" parent="MainPausePanel/VBoxContainer/Cheats" unique_id=2000797996]
+layout_mode = 2
+text = "Fly"
+
+[node name="HelpBtn" type="Button" parent="MainPausePanel/VBoxContainer" unique_id=1464035998]
+layout_mode = 2
+text = "Help"
+
+[node name="NextLevelBtn" type="Button" parent="MainPausePanel/VBoxContainer" unique_id=803977989]
+layout_mode = 2
+text = "Next Level"
+
+[node name="ResumeBtn" type="Button" parent="MainPausePanel/VBoxContainer" unique_id=1752588931]
+layout_mode = 2
+text = "Resume"
+
+[node name="HelpPanel" type="PanelContainer" parent="." unique_id=2006663984]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HelpPanel" unique_id=2098025393]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HelpPanel/VBoxContainer" unique_id=753484255]
+layout_mode = 2
+text = "Πληροφορίες & Controls"
+
+[node name="Label2" type="Label" parent="HelpPanel/VBoxContainer" unique_id=1973421234]
+layout_mode = 2
+text = "Μάζεψε όλα τα μήλα και φτάσε στο κύπελλο. 
+Πήδα πάνω στους εχθρούς. 
+Κίνηση: A/D, Άλμα: Space, Παύση: Esc/P"
+
+[node name="BackFromHelpBtn" type="Button" parent="HelpPanel/VBoxContainer" unique_id=1382163516]
+layout_mode = 2
+text = "Πίσω"
+
+[connection signal="value_changed" from="MainPausePanel/VBoxContainer/MusicBox/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="MainPausePanel/VBoxContainer/SfxBox/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="pressed" from="MainPausePanel/VBoxContainer/Difficulty/EasyBtn" to="." method="_on_easy_btn_pressed"]
+[connection signal="pressed" from="MainPausePanel/VBoxContainer/Difficulty/NormalBtn" to="." method="_on_normal_btn_pressed"]
+[connection signal="pressed" from="MainPausePanel/VBoxContainer/Difficulty/HardBtn" to="." method="_on_hard_btn_pressed"]
+[connection signal="toggled" from="MainPausePanel/VBoxContainer/Cheats/InfHealthBtn" to="." method="_on_inf_health_btn_toggled"]
+[connection signal="toggled" from="MainPausePanel/VBoxContainer/Cheats/InfJumpBtn" to="." method="_on_inf_jump_btn_toggled"]
+[connection signal="toggled" from="MainPausePanel/VBoxContainer/Cheats/FlyBtn" to="." method="_on_fly_btn_toggled"]
+[connection signal="pressed" from="MainPausePanel/VBoxContainer/HelpBtn" to="." method="_on_help_btn_pressed"]
+[connection signal="pressed" from="MainPausePanel/VBoxContainer/NextLevelBtn" to="." method="_on_next_level_btn_pressed"]
+[connection signal="pressed" from="MainPausePanel/VBoxContainer/ResumeBtn" to="." method="_on_resume_btn_pressed"]
+[connection signal="pressed" from="HelpPanel/VBoxContainer/BackFromHelpBtn" to="." method="_on_back_from_help_btn_pressed"]

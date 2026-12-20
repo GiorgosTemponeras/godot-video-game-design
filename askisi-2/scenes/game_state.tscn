@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cfo16xtd6gppv"]
+
+[ext_resource type="Script" uid="uid://d3rapcllbdhov" path="res://scripts/game_state.gd" id="1_2cevy"]
+[ext_resource type="AudioStream" uid="uid://cdjofj0btqr2p" path="res://assets/sounds/maksymmalko-funny-cartoon-music-532611.mp3" id="1_321hb"]
+[ext_resource type="AudioStream" uid="uid://c3yne3ojd6sih" path="res://assets/sounds/xpmonster-biting-an-apple-8-595367.mp3" id="2_q5byu"]
+[ext_resource type="AudioStream" uid="uid://cg7dxqy1p23xq" path="res://assets/sounds/freesound_community-086398_game-die-81356.mp3" id="3_vsyf1"]
+[ext_resource type="AudioStream" uid="uid://crntcpgw7e7wa" path="res://assets/sounds/freesound_community-088436_hurt-1-82785.mp3" id="4_3oy0g"]
+[ext_resource type="AudioStream" uid="uid://cqiws5fxie4ct" path="res://assets/sounds/universfield-level-complete-143022.mp3" id="5_7ti0s"]
+
+[node name="GameState" type="Node" unique_id=1873485988]
+script = ExtResource("1_2cevy")
+sfx_apple = ExtResource("2_q5byu")
+sfx_enemy_die = ExtResource("3_vsyf1")
+sfx_player_hurt = ExtResource("4_3oy0g")
+sfx_level_complete = ExtResource("5_7ti0s")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1353883971]
+stream = ExtResource("1_321hb")
+autoplay = true
+bus = &"Music"
+
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="." unique_id=1246672905]
+max_polyphony = 8
+bus = &"SFX"

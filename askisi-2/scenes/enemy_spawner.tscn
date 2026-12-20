@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b6idxw6k0uliv"]
+
+[ext_resource type="Script" uid="uid://c2vjd06g3xydg" path="res://scripts/enemy_spawner.gd" id="1_ih16b"]
+[ext_resource type="PackedScene" uid="uid://c0tr0qpuq26cl" path="res://scenes/apple.tscn" id="2_ih16b"]
+[ext_resource type="PackedScene" uid="uid://i3p5jsddmw4t" path="res://scenes/rock.tscn" id="3_txvhj"]
+[ext_resource type="PackedScene" uid="uid://bwiyjw06kidai" path="res://scenes/shooter_enemy.tscn" id="4_sukom"]
+
+[node name="EnemySpawner" type="Marker2D" unique_id=943591871]
+script = ExtResource("1_ih16b")
+easy_enemy = ExtResource("2_ih16b")
+normal_enemy = ExtResource("3_txvhj")
+hard_enemy = ExtResource("4_sukom")
